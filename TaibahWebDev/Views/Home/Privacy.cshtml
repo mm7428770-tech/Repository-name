@@ -1,0 +1,17 @@
+@{
+    ViewData["Title"] = "Privacy Policy";
+}
+<h1>@ViewData["Title"]</h1>
+
+<p>Use this page to detail your site's privacy policy.</p>
+
+<select class="form-select" style="max-width: 300px;">
+    <option value="">select a catagory</option>
+    @if (ViewBag.Categories != null)
+    {
+        foreach (string catagory in ViewBag.Categories)
+        {
+            <option>@catagory</option>
+        }
+    }
+</select>

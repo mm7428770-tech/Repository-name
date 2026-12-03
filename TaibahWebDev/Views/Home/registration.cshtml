@@ -1,0 +1,91 @@
+@model TaibahWebDev.Models.client
+
+@{
+    ViewData["Title"] = "registration";
+}
+
+<h1>registration</h1>
+<h4>customer</h4>
+<hr />
+
+<div class="row">
+    <div class="col-md-5">
+        <form asp-action="registration" method="post" onsubmit="return validateForm()">
+            <div class="form-group mb-2">
+                <label>name</label>
+                <input name="name" class="form-control" required value="@Model?.name" />
+            </div>
+
+            <!-- Password fields from curriculum slide -->
+            <div class="form-group mb-2">
+                <label>Password</label>
+                <input name="pass" type="password" id="pass" class="form-control" placeholder="Optional for client, required for login" />
+            </div>
+            <div class="form-group mb-2">
+                <label>Confirm Password</label>
+                <input type="password" id="confpass" class="form-control" placeholder="Confirm password" />
+            </div>
+
+            <div class="form-group mb-2">
+                <label>Email</label>
+                <input name="email" type="email" class="form-control" value="@Model?.email" placeholder="example@domain.com" />
+            </div>
+
+            <div class="form-group mb-2">
+                <label>Job:</label>
+                <select class="form-control" name="job">
+                    <option value="teacher">teacher</option>
+                    <option value="doctor">doctor</option>
+                    <option value="engineer">engineer</option>
+                </select>
+            </div>
+
+            <div class="form-group mb-2">
+                <div class="form-check form-check-inline">
+                    <input type="radio" class="form-check-input" name="gender" id="gMale" value="male" checked />
+                    <label class="form-check-label" for="gMale">Male</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input type="radio" class="form-check-input" name="gender" id="gFemale" value="female" />
+                    <label class="form-check-label" for="gFemale">Female</label>
+                </div>
+            </div>
+
+            <div class="form-group mb-2">
+                <div class="form-check">
+                    <input type="checkbox" class="form-check-input" name="married" id="mCheck" value="true" />
+                    <label class="form-check-label" for="mCheck">married</label>
+                </div>
+            </div>
+
+            <div class="form-group mb-3">
+                <label>location</label>
+                <textarea name="location" class="form-control" rows="3" placeholder="Enter city or address">@Model?.location</textarea>
+            </div>
+
+            <div class="form-group mb-3">
+                <input type="submit" value="Register" class="btn btn-primary px-4" />
+                <a asp-action="getcustomers" class="btn btn-outline-secondary ms-2">View All Customers</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@if (ViewData["message"] != null)
+{
+    <div class="alert alert-success mt-2" style="max-width: 500px;">
+        @ViewData["message"]
+    </div>
+}
+
+<script>
+    function validateForm() {
+        var password = document.getElementById("pass").value;
+        var confirm_password = document.getElementById("confpass").value;
+        if (password && password != confirm_password) {
+            alert("Passwords do not match!");
+            return false;
+        }
+        return true;
+    }
+</script>

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TaibahMauiApp.PizzaPage"
+             Title="Pizza Shop">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="10" Padding="15">
+            <!-- Header Banner Image & Title -->
+            <Border StrokeShape="RoundRectangle 15" Margin="0,0,0,10">
+                <VerticalStackLayout BackgroundColor="Orange">
+                    <Image Source="pizza_banner.png" HeightRequest="130" Aspect="AspectFill" />
+                    <Label Text="My Pizza Shope"
+                           HorizontalOptions="Center"
+                           TextColor="Black"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           Padding="5" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Pizza Menu Grid (Lab 9 Part 3) -->
+            <Grid ColumnDefinitions="*, *" RowDefinitions="Auto, Auto" ColumnSpacing="15" RowSpacing="15">
+                <!-- Pepperoni -->
+                <VerticalStackLayout Grid.Row="0" Grid.Column="0" HorizontalOptions="Center" Spacing="4">
+                    <Image Source="pepperoni.png" HeightRequest="80" WidthRequest="80" />
+                    <Label Text="Pepperoni 50" TextColor="#D35400" FontAttributes="Bold" HorizontalOptions="Center" />
+                    <Label x:Name="lblPepQuant" Text="Quantity 0" HorizontalOptions="Center" />
+                    <Grid ColumnDefinitions="*, *" ColumnSpacing="5" WidthRequest="130">
+                        <Button Grid.Column="0" Text="-" BackgroundColor="#ddd" TextColor="Black" Clicked="OnPepMinus" />
+                        <Button Grid.Column="1" Text="+" BackgroundColor="#ddd" TextColor="Black" Clicked="OnPepPlus" />
+                    </Grid>
+                </VerticalStackLayout>
+
+                <!-- Cheese -->
+                <VerticalStackLayout Grid.Row="0" Grid.Column="1" HorizontalOptions="Center" Spacing="4">
+                    <Image Source="cheese.png" HeightRequest="80" WidthRequest="80" />
+                    <Label Text="Cheese 50" TextColor="#D35400" FontAttributes="Bold" HorizontalOptions="Center" />
+                    <Label x:Name="lblCheeseQuant" Text="Quantity 0" HorizontalOptions="Center" />
+                    <Grid ColumnDefinitions="*, *" ColumnSpacing="5" WidthRequest="130">
+                        <Button Grid.Column="0" Text="-" BackgroundColor="#ddd" TextColor="Black" Clicked="OnCheeseMinus" />
+                        <Button Grid.Column="1" Text="+" BackgroundColor="#ddd" TextColor="Black" Clicked="OnCheesePlus" />
+                    </Grid>
+                </VerticalStackLayout>
+
+                <!-- Neapolitan -->
+                <VerticalStackLayout Grid.Row="1" Grid.Column="0" HorizontalOptions="Center" Spacing="4">
+                    <Image Source="neapolitan.png" HeightRequest="80" WidthRequest="80" />
+                    <Label Text="Neapolitan 40" TextColor="#D35400" FontAttributes="Bold" HorizontalOptions="Center" />
+                    <Label x:Name="lblNeapQuant" Text="Quantity 0" HorizontalOptions="Center" />
+                    <Grid ColumnDefinitions="*, *" ColumnSpacing="5" WidthRequest="130">
+                        <Button Grid.Column="0" Text="-" BackgroundColor="#ddd" TextColor="Black" Clicked="OnNeapMinus" />
+                        <Button Grid.Column="1" Text="+" BackgroundColor="#ddd" TextColor="Black" Clicked="OnNeapPlus" />
+                    </Grid>
+                </VerticalStackLayout>
+
+                <!-- Soppressata -->
+                <VerticalStackLayout Grid.Row="1" Grid.Column="1" HorizontalOptions="Center" Spacing="4">
+                    <Image Source="soppressata.png" HeightRequest="80" WidthRequest="80" />
+                    <Label Text="Soppressata 45" TextColor="#D35400" FontAttributes="Bold" HorizontalOptions="Center" />
+                    <Label x:Name="lblSoppQuant" Text="Quantity 0" HorizontalOptions="Center" />
+                    <Grid ColumnDefinitions="*, *" ColumnSpacing="5" WidthRequest="130">
+                        <Button Grid.Column="0" Text="-" BackgroundColor="#ddd" TextColor="Black" Clicked="OnSoppMinus" />
+                        <Button Grid.Column="1" Text="+" BackgroundColor="#ddd" TextColor="Black" Clicked="OnSoppPlus" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Grid>
+
+            <!-- Buy Button -->
+            <Button Text="buy"
+                    BackgroundColor="#4B0082"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="10"
+                    HeightRequest="48"
+                    Margin="0,15,0,0"
+                    Clicked="OnPizzaBuyClicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

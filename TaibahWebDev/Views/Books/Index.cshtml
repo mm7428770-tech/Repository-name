@@ -1,0 +1,59 @@
+@model IEnumerable<TaibahWebDev.Models.book>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1 class="display-5">Index</h1>
+
+<!-- Lab 4 Part 3: Button triggering Modal Popup -->
+<div class="mb-3">
+    <button type="button" class="btn btn-info text-white fw-bold" data-bs-toggle="modal" data-bs-target="#insertModal">
+        New Item
+    </button>
+    <a asp-action="Create" class="btn btn-outline-secondary ms-2">Standard Create</a>
+</div>
+
+<table class="table table-striped align-middle">
+    <thead>
+        <tr class="border-bottom border-dark border-2">
+            <th>title</th>
+            <th>info</th>
+            <th>price</th>
+            <th>discount</th>
+            <th>pubdate</th>
+            <th>category</th>
+            <th>bookquantity</th>
+            <th>imgfile</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @if (Model != null && Model.Any())
+    {
+        foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.title)</td>
+                <td>@Html.DisplayFor(modelItem => item.info)</td>
+                <td>@item.price.ToString("F2")</td>
+                <td>@Html.DisplayFor(modelItem => item.discount)</td>
+                <td>@item.pubdate.ToString("dd/MM/yyyy")</td>
+                <td>
+                    @(item.category == 1 ? "IS" : item.category == 2 ? "CS" : item.category.ToString())
+                </td>
+                <td>@Html.DisplayFor(modelItem => item.bookquantity)</td>
+                <td>@Html.DisplayFor(modelItem => item.imgfile)</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-info btn-sm text-white">Edit</a>
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-link btn-sm">Details</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-link btn-sm text-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    }
+    </tbody>
+</table>
+
+<!-- Partial View with Modal Effect for Lab 4 Part 3 -->
+@await Html.PartialAsync("_InsertBookPartial", new TaibahWebDev.Models.book())

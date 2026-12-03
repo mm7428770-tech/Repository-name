@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TaibahMauiApp.Page2"
+             Title="My Cart">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="15" Padding="15">
+
+            <!-- Title & Logout button (Lab 10) -->
+            <Grid ColumnDefinitions="*, Auto">
+                <Label Grid.Column="0" Text="My Cart (Lab 10)" FontSize="22" FontAttributes="Bold" VerticalOptions="Center" />
+                <Button Grid.Column="1" Text="Logout" Clicked="ImageButton_Clicked" BackgroundColor="#E61C1C" TextColor="White" />
+            </Grid>
+
+            <!-- Cart ListView -->
+            <ListView x:Name="cartListView"
+                      HasUnevenRows="True"
+                      SelectionMode="None"
+                      HeightRequest="280">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <ViewCell>
+                            <StackLayout Padding="10" Spacing="4">
+                                <Image Source="{Binding ImageUrl}" HeightRequest="70" HorizontalOptions="Center" />
+                                <Label Text="{Binding Price, StringFormat='{0} SR'}" TextColor="#E61C1C" HorizontalOptions="Center" FontAttributes="Bold" />
+                                <Label Text="{Binding Title}" HorizontalOptions="Center" FontAttributes="Bold" />
+                                <Label Text="{Binding info}" HorizontalOptions="Center" TextColor="Green" FontSize="11" />
+                                <StackLayout Orientation="Horizontal" HorizontalOptions="Center" Spacing="15" Margin="0,5">
+                                    <Label Text="{Binding quant, StringFormat='Quantity {0}'}" VerticalOptions="Center" />
+                                </StackLayout>
+                            </StackLayout>
+                        </ViewCell>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+
+            <!-- Buy Button -->
+            <Button Text="buy"
+                    Clicked="Button_Clicked_1"
+                    BackgroundColor="Blue"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="20"
+                    HeightRequest="48" />
+
+            <Button Text="Add More Books"
+                    Clicked="Button_Clicked"
+                    BackgroundColor="#eee"
+                    TextColor="#333" />
+
+            <BoxView HeightRequest="2" Color="#ddd" Margin="0,15" />
+
+            <!-- Lab 8 Part 3: WebView Demo -->
+            <Label Text="WebView Demo (Lab 8 Part 3)" FontSize="16" FontAttributes="Bold" />
+            <Border Stroke="LightGray" HeightRequest="250">
+                <WebView Source="https://learn.microsoft.com/dotnet/maui" />
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

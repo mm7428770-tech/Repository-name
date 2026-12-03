@@ -1,0 +1,64 @@
+@model IEnumerable<TaibahWebDev.Models.book>
+
+@{
+    ViewData["Title"] = "Search";
+}
+
+<h1>Search Books</h1>
+
+<!-- Search Form (Lab 5 Part 1) -->
+<form asp-action="Search" method="post" class="row g-3 mb-4">
+    <div class="col-auto">
+        <input type="text" name="s" class="form-control" placeholder="Search book info..." />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Search</button>
+    </div>
+</form>
+
+<table class="table border-top">
+    <thead>
+        <tr class="border-bottom border-dark border-2">
+            <th>title</th>
+            <th>info</th>
+            <th>price</th>
+            <th>discount</th>
+            <th>pubdate</th>
+            <th class="text-danger fw-bold">category</th>
+            <th>bookquantity</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @if (Model != null)
+    {
+        foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.title)</td>
+                <td>@Html.DisplayFor(modelItem => item.info)</td>
+                <td>@item.price.ToString("F2")</td>
+                <td>@Html.DisplayFor(modelItem => item.discount)</td>
+                <td>@item.pubdate.ToString("dd/MM/yyyy")</td>
+                <td>
+                    <!-- Display Category Name instead of Category ID using ViewBag.Catag -->
+                    @if (ViewBag.Catag != null)
+                    {
+                        foreach (TaibahWebDev.Models.mycata cat in ViewBag.Catag)
+                        {
+                            if (item.category == cat.Id)
+                            {
+                                <span>@cat.category</span>
+                            }
+                        }
+                    }
+                </td>
+                <td>@Html.DisplayFor(modelItem => item.bookquantity)</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.Id">Details</a>
+                </td>
+            </tr>
+        }
+    }
+    </tbody>
+</table>

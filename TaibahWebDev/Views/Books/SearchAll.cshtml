@@ -1,0 +1,81 @@
+@model TaibahWebDev.Models.book
+
+@{
+    ViewData["Title"] = "Search All (API Cascading)";
+}
+
+<h1>searchall</h1>
+
+<form asp-action="SearchAll" method="post" style="max-width: 500px;" class="mb-4">
+    <div class="form-group mb-3">
+        <label class="form-label">Select Catagory</label>
+        <select id="catSelect" class="form-control" asp-items="ViewBag.Categories" onchange="loadTitles(this.value)">
+            <option value="">Please select</option>
+        </select>
+    </div>
+
+    <div class="form-group mb-3">
+        <label class="form-label">Select Title</label>
+        <select id="titleSelect" name="title" class="form-control">
+            <option value="">Select Title</option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-outline-secondary">Show</button>
+</form>
+
+<h2>book</h2>
+<hr />
+<dl class="row" style="max-width: 500px;">
+    <dt class="col-sm-4">title</dt>
+    <dd class="col-sm-8">@(Model?.title ?? "")</dd>
+
+    <dt class="col-sm-4">info</dt>
+    <dd class="col-sm-8">@(Model?.info ?? "")</dd>
+
+    <dt class="col-sm-4">price</dt>
+    <dd class="col-sm-8">@(Model?.price ?? 0)</dd>
+
+    <dt class="col-sm-4">discount</dt>
+    <dd class="col-sm-8">@(Model?.discount ?? "")</dd>
+
+    <dt class="col-sm-4">pubdate</dt>
+    <dd class="col-sm-8">@(Model != null && Model.pubdate != DateTime.MinValue ? Model.pubdate.ToString("dd/MM/yyyy") : "01/01/0001")</dd>
+
+    <dt class="col-sm-4">category</dt>
+    <dd class="col-sm-8">@(Model?.category ?? 0)</dd>
+
+    <dt class="col-sm-4">bookquantity</dt>
+    <dd class="col-sm-8">@(Model?.bookquantity ?? 0)</dd>
+</dl>
+
+@section Scripts {
+    <script>
+        function loadTitles(catId) {
+            const titleSelect = document.getElementById("titleSelect");
+            titleSelect.innerHTML = '<option value="">Loading...</option>';
+
+            if (!catId) {
+                titleSelect.innerHTML = '<option value="">Select Title</option>';
+                return;
+            }
+
+            // Lab 7: JavaScript Fetch API requesting BK Web API
+            fetch('/api/BK/bycategory/' + catId)
+                .then(response => response.json())
+                .then(data => {
+                    titleSelect.innerHTML = '<option value="">Select Title</option>';
+                    data.forEach(item => {
+                        const opt = document.createElement("option");
+                        opt.value = item.title;
+                        opt.text = item.title;
+                        titleSelect.appendChild(opt);
+                    });
+                })
+                .catch(err => {
+                    console.error('Error loading titles:', err);
+                    titleSelect.innerHTML = '<option value="">Error loading</option>';
+                });
+        }
+    </script>
+}

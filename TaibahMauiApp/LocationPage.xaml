@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TaibahMauiApp.LocationPage"
+             Title="Map &amp; Location">
+
+    <StackLayout Padding="20" Spacing="15">
+        <Label Text="Maui.Essentials: Map Demo"
+               FontSize="20"
+               FontAttributes="Bold"
+               HorizontalOptions="Center" />
+
+        <Button Text="your location"
+                BackgroundColor="#2196F3"
+                TextColor="White"
+                Clicked="Button_Clicked" />
+
+        <Button Text="direction method"
+                BackgroundColor="#4CAF50"
+                TextColor="White"
+                Clicked="Button_Clicked_2" />
+
+        <Label x:Name="lbl1" Text="" />
+        <Label x:Name="lbl2" Text="" />
+    </StackLayout>
+
+</ContentPage>

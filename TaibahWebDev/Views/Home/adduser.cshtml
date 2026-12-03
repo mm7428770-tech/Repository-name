@@ -1,0 +1,45 @@
+@{
+    ViewData["Title"] = "adduser";
+}
+
+<h1>adduser</h1>
+<h4>customer</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="adduser" method="post">
+            <div class="form-group mb-3">
+                <label>First Name:</label>
+                <input name="fname" class="form-control" />
+            </div>
+            <div class="form-group mb-3">
+                <label>Last Name:</label>
+                <input name="lname" class="form-control" />
+            </div>
+            <div class="form-group mb-3">
+                <label>email:</label>
+                <input name="email" type="email" class="form-control" />
+            </div>
+            <div class="form-group mb-3">
+                <label>Education:</label>
+                <select class="form-control" name="education">
+                    <option value="HighSchool">high school</option>
+                    <option value="University">university</option>
+                </select>
+            </div>
+            <div class="checkbox mb-2">
+                <label><input type="radio" name="gender" value="male" checked /> Male</label>
+            </div>
+            <div class="checkbox mb-2">
+                <label><input type="radio" name="gender" value="female" /> Female</label>
+            </div>
+            <div class="checkbox mb-3">
+                <label><input type="checkbox" value="true" name="married" /> Married</label>
+            </div>
+            <div class="form-group mb-3">
+                <input type="submit" value="Register" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+<h2>user entered @ViewData["detail"]</h2>

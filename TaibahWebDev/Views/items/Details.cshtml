@@ -1,0 +1,25 @@
+@model TaibahWebDev.Models.items
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Details</h1>
+<div>
+    <h4>items</h4>
+    <hr />
+    <dl class="row" style="max-width: 400px;">
+        <dt class="col-sm-4 font-weight-bold">description</dt>
+        <dd class="col-sm-8">@Model.description</dd>
+
+        <dt class="col-sm-4 font-weight-bold">price</dt>
+        <dd class="col-sm-8">@Model.price</dd>
+
+        <dt class="col-sm-4 font-weight-bold">quantity</dt>
+        <dd class="col-sm-8">@Model.quantity</dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model.Id">Edit</a> |
+    <a asp-action="Index">Back to List</a>
+</div>

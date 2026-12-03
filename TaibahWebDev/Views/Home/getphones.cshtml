@@ -1,0 +1,28 @@
+@model IEnumerable<TaibahWebDev.Models.phone>
+
+@{
+    ViewData["Title"] = "getphones";
+}
+
+<h1>All Phones</h1>
+
+<table class="table table-striped table-hover mt-3" style="max-width: 450px;">
+    <thead>
+        <tr>
+            <th>title</th>
+            <th>info</th>
+        </tr>
+    </thead>
+    <tbody>
+    @if (Model != null)
+    {
+        foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.name</td>
+                <td>@item.number</td>
+            </tr>
+        }
+    }
+    </tbody>
+</table>

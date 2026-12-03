@@ -1,0 +1,20 @@
+@{
+    ViewData["Title"] = "insertphone";
+}
+
+<h1>insertphone</h1>
+
+<form asp-action="insertphone" method="post" style="max-width: 400px;">
+    <div class="form-group mb-3">
+        <label class="control-label">name</label>
+        <input name="na" class="form-control" />
+    </div>
+    <div class="form-group mb-3">
+        <label class="control-label">Number</label>
+        <input name="nu" class="form-control" />
+    </div>
+    <div class="form-group mb-3">
+        <input type="submit" value="insert" class="btn btn-primary" />
+    </div>
+    <p style="color:green">@ViewData["message"]</p>
+</form>

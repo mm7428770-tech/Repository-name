@@ -1,0 +1,88 @@
+@{
+    ViewData["Title"] = "Statistics Dashboard";
+}
+
+<h1>Dashboard &amp; Statistics</h1>
+
+<!-- Dashboard Cards as shown in slides -->
+<div class="row mt-4 mb-4">
+    <div class="col-md-4 mb-3">
+        <div class="card shadow-sm text-center">
+            <div class="card-header bg-warning text-dark font-weight-bold">
+                Computer Science
+            </div>
+            <div class="card-body">
+                <h6 class="text-muted">Number of Books</h6>
+                <h2 class="display-6">@(ViewBag.CSCount ?? 2)</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <div class="card shadow-sm text-center">
+            <div class="card-header bg-warning text-dark font-weight-bold">
+                Information Technology
+            </div>
+            <div class="card-body">
+                <h6 class="text-muted">Number of Books</h6>
+                <h2 class="display-6">@(ViewBag.ITCount ?? 2)</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <div class="card shadow-sm text-center">
+            <div class="card-header bg-warning text-dark font-weight-bold">
+                Total Books
+            </div>
+            <div class="card-body">
+                <h6 class="text-muted">Number of Books</h6>
+                <h2 class="display-6">@(ViewBag.TotalBooks ?? 5)</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Google Charts Container (PieChart and ColumnChart) -->
+<div class="row">
+    <div class="col-md-6">
+        <div id="piechart" style="width: 100%; height: 350px;"></div>
+    </div>
+    <div class="col-md-6">
+        <div id="columnchart" style="width: 100%; height: 350px;"></div>
+    </div>
+</div>
+
+@section Scripts {
+    <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+    <script type="text/javascript">
+        google.charts.load('current', {'packages':['corechart']});
+        google.charts.setOnLoadCallback(drawCharts);
+
+        function drawCharts() {
+            var data = google.visualization.arrayToDataTable([
+                ['Category', 'Number of Books'],
+                ['CS', @(ViewBag.CSCount ?? 2)],
+                ['IT', @(ViewBag.ITCount ?? 3)]
+            ]);
+
+            var pieOptions = {
+                title: 'Number of Books',
+                pieHole: 0,
+                colors: ['#2962FF', '#D84315']
+            };
+
+            var pieChart = new google.visualization.PieChart(document.getElementById('piechart'));
+            pieChart.draw(data, pieOptions);
+
+            var colOptions = {
+                title: 'Books per Category',
+                legend: { position: 'none' },
+                colors: ['#00796B']
+            };
+
+            var colChart = new google.visualization.ColumnChart(document.getElementById('columnchart'));
+            colChart.draw(data, colOptions);
+        }
+    </script>
+}

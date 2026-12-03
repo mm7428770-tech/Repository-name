@@ -1,0 +1,43 @@
+@model TaibahWebDev.Models.book
+
+@{
+    ViewData["Title"] = "Book Buy Detail";
+}
+
+<div class="container mt-3" style="max-width: 450px;">
+    <dl class="row">
+        <dt class="col-sm-4 font-weight-bold">Id</dt>
+        <dd class="col-sm-8">@Model.Id</dd>
+
+        <dt class="col-sm-4 font-weight-bold">title</dt>
+        <dd class="col-sm-8">@Model.title</dd>
+
+        <dt class="col-sm-4 font-weight-bold">info</dt>
+        <dd class="col-sm-8">@Model.info</dd>
+
+        <dt class="col-sm-4 font-weight-bold">bookquantity</dt>
+        <dd class="col-sm-8">@Model.bookquantity</dd>
+
+        <dt class="col-sm-4 font-weight-bold">price</dt>
+        <dd class="col-sm-8">@Model.price</dd>
+
+        <dt class="col-sm-4 font-weight-bold">Pic</dt>
+        <dd class="col-sm-8">
+            @if (!string.IsNullOrEmpty(Model.imgfile))
+            {
+                <img src="~/images/@Model.imgfile" alt="Pic" style="max-height: 180px;" class="rounded border mb-1" />
+                <div>@Model.imgfile</div>
+            }
+        </dd>
+    </dl>
+
+    <form asp-action="cartadd" method="post">
+        <input type="hidden" name="bookId" value="@Model.Id" />
+        <div class="form-group mb-3">
+            <label class="form-label">Quantity</label>
+            <input type="number" name="quantity" class="form-control" value="1" min="1" max="@Model.bookquantity" required />
+        </div>
+        <button type="submit" class="btn btn-primary">Buy</button>
+        <a asp-action="CatalogueBuy" class="btn btn-secondary ms-2">Back to Catalogue</a>
+    </form>
+</div>

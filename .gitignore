@@ -1,0 +1,23 @@
+# Visual Studio & .NET Build Outputs
+bin/
+obj/
+publish/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# User-specific & IDE files
+.vscode/
+.idea/
+*.log
+*.tmp
+
+# MAUI & Android / Windows App SDK generated artifacts
+[Aa]pp[Pp]ackages/
+[Bb]undle[Aa]rtifacts/
+*.apk
+*.aab
+*.msix
+*.appx

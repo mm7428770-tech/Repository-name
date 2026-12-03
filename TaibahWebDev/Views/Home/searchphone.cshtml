@@ -1,0 +1,20 @@
+@model TaibahWebDev.Models.phone
+
+@{
+    ViewData["Title"] = "searchphone";
+}
+
+<h1>searchphone</h1>
+
+<form asp-action="searchphone" method="get" class="mb-4" style="max-width: 300px;">
+    <div class="form-group mb-2">
+        <label>name / Id:</label>
+        <input name="id" class="form-control" value="@Model?.id" placeholder="Enter ID" />
+    </div>
+    <button type="submit" class="btn btn-primary">Search</button>
+</form>
+
+<div class="card p-3 shadow-sm" style="max-width: 300px;">
+    <h5>Name: @Html.DisplayFor(model => model.name)</h5>
+    <p class="mb-0 text-muted">Number: @Html.DisplayFor(model => model.number)</p>
+</div>

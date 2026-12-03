@@ -1,0 +1,224 @@
+{
+	"info": {
+		"_postman_id": "a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d",
+		"name": "Taibah University - Web Dev 2 (Lab 11)",
+		"description": "Postman API & Endpoint Test Suite for Web Application Development 2 (Labs 6, 7 & 11). Update {{baseUrl}} to https://localhost:7091 or your deployed Azure/MyWindowsHosting URL if needed.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:5279",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "1. Login Page (GET)",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200 OK\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"pm.test(\"Login form is rendered\", function () {",
+							"    pm.expect(pm.response.text()).to.include(\"login\");",
+							"    pm.expect(pm.response.text()).to.include(\"name\");",
+							"    pm.expect(pm.response.text()).to.include(\"pass\");",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/Home/Login",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"Home",
+						"Login"
+					]
+				}
+			}
+		},
+		{
+			"name": "2. Successful Login (POST)",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Login succeeds (200 after redirect or 302)\", function () {",
+							"    pm.expect(pm.response.code).to.be.oneOf([200, 302]);",
+							"});",
+							"pm.test(\"No authentication error message returned\", function () {",
+							"    pm.expect(pm.response.text()).to.not.include(\"Wrong username or password\");",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/x-www-form-urlencoded"
+					}
+				],
+				"body": {
+					"mode": "urlencoded",
+					"urlencoded": [
+						{
+							"key": "name",
+							"value": "aiman",
+							"type": "text"
+						},
+						{
+							"key": "pass",
+							"value": "1111",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{baseUrl}}/Home/Login",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"Home",
+						"Login"
+					]
+				}
+			}
+		},
+		{
+			"name": "3. Book API (Search by Category - Lab 7)",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200 OK\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"pm.test(\"Response is a non-empty JSON array of books\", function () {",
+							"    var jsonData = pm.response.json();",
+							"    pm.expect(jsonData).to.be.an(\"array\");",
+							"    pm.expect(jsonData.length).to.be.above(0);",
+							"    pm.expect(jsonData[0]).to.have.property(\"title\");",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/api/BK/bycategory/1",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"BK",
+						"bycategory",
+						"1"
+					]
+				}
+			}
+		},
+		{
+			"name": "4. BK API - Insert New Item (POST - Lab 7)",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 201 Created\", function () {",
+							"    pm.response.to.have.status(201);",
+							"});",
+							"pm.test(\"Returned item matches submitted payload\", function () {",
+							"    var jsonData = pm.response.json();",
+							"    pm.expect(jsonData).to.have.property(\"id\");",
+							"    pm.expect(jsonData.description).to.eql(\"Advanced Database Systems\");",
+							"    pm.expect(jsonData.price).to.eql(120);",
+							"    pm.expect(jsonData.quantity).to.eql(10);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"description\": \"Advanced Database Systems\",\n  \"price\": 120,\n  \"quantity\": 10\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/BK",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"BK"
+					]
+				}
+			}
+		},
+		{
+			"name": "5. BK API - Get All Items (GET - Lab 7)",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200 OK\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"pm.test(\"Response is a non-empty JSON array of items\", function () {",
+							"    var jsonData = pm.response.json();",
+							"    pm.expect(jsonData).to.be.an(\"array\");",
+							"    pm.expect(jsonData.length).to.be.above(0);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/api/BK",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"BK"
+					]
+				}
+			}
+		}
+	]
+}

@@ -1,0 +1,53 @@
+@model TaibahWebDev.Models.book
+
+<div class="modal fade" id="insertModal" tabindex="-1" aria-labelledby="insertModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="insertModalLabel">Insert New Item</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form asp-controller="Books" asp-action="Create" method="post" enctype="multipart/form-data">
+                <div class="modal-body">
+                    <div class="form-group mb-2">
+                        <label class="control-label">title</label>
+                        <input asp-for="title" class="form-control" />
+                    </div>
+                    <div class="form-group mb-2">
+                        <label class="control-label">info</label>
+                        <input asp-for="info" class="form-control" />
+                    </div>
+                    <div class="form-group mb-2">
+                        <label class="control-label">price</label>
+                        <input asp-for="price" class="form-control" type="number" />
+                    </div>
+                    <div class="form-group mb-2">
+                        <label class="control-label">discount</label><br />
+                        <label><input type="radio" asp-for="discount" value="Yes" /> Yes</label>
+                        <label class="ms-3"><input type="radio" asp-for="discount" value="No" checked /> No</label>
+                    </div>
+                    <div class="form-group mb-2">
+                        <label class="control-label">pubdate</label>
+                        <input asp-for="pubdate" class="form-control" type="date" />
+                    </div>
+                    <div class="form-group mb-2">
+                        <label class="control-label">category</label>
+                        <input asp-for="category" class="form-control" type="number" />
+                    </div>
+                    <div class="form-group mb-2">
+                        <label class="control-label">bookquantity</label>
+                        <input asp-for="bookquantity" class="form-control" type="number" />
+                    </div>
+                    <div class="form-group mb-2">
+                        <label class="control-label">Pic</label>
+                        <input type="file" name="imgfileUpload" class="form-control" />
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">Create</button>
+                    <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

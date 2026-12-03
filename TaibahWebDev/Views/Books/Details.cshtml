@@ -1,0 +1,49 @@
+@model TaibahWebDev.Models.book
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Details</h1>
+<h4>book</h4>
+<hr />
+
+<dl class="row" style="max-width: 500px;">
+    <dt class="col-sm-4 font-weight-bold">title</dt>
+    <dd class="col-sm-8">@Model.title</dd>
+
+    <dt class="col-sm-4 font-weight-bold">info</dt>
+    <dd class="col-sm-8">@Model.info</dd>
+
+    <dt class="col-sm-4 font-weight-bold">price</dt>
+    <dd class="col-sm-8">@Model.price</dd>
+
+    <dt class="col-sm-4 font-weight-bold">discount</dt>
+    <dd class="col-sm-8">@Model.discount</dd>
+
+    <dt class="col-sm-4 font-weight-bold">pubdate</dt>
+    <dd class="col-sm-8">@Model.pubdate.ToString("dd/MM/yyyy")</dd>
+
+    <dt class="col-sm-4 font-weight-bold">category</dt>
+    <dd class="col-sm-8">@Model.category</dd>
+
+    <dt class="col-sm-4 font-weight-bold">bookquantity</dt>
+    <dd class="col-sm-8">@Model.bookquantity</dd>
+
+    <dt class="col-sm-4 font-weight-bold">imgfile</dt>
+    <dd class="col-sm-8">@Model.imgfile</dd>
+
+    <dt class="col-sm-4 font-weight-bold">Pic image</dt>
+    <dd class="col-sm-8">
+        @if (!string.IsNullOrEmpty(Model.imgfile))
+        {
+            <img src="~/images/@Model.imgfile" alt="Book Image" style="max-height: 180px; display: block;" class="rounded border" />
+            <span>@Model.imgfile</span>
+        }
+    </dd>
+</dl>
+
+<div>
+    <a asp-action="Edit" asp-route-id="@Model.Id">Edit</a> |
+    <a asp-action="Index">Back to List</a>
+</div>
