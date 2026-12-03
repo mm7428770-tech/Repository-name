@@ -83,3 +83,6 @@ git push -u origin main
 - **Labs 1–7 (`TaibahWebDev`)**: جاهزة بالكامل (MVC, EF Core, Search/Joins, Sessions/Cookies, Shopping Cart, Web API + Swagger + CORS).
 - **Labs 8–10 (`TaibahMauiApp`)**: جاهزة بالكامل (TabBar Navigation, Registration, WebView, ListView, Calendar SwipeView, Pizza Shop, SQL Server + Local Fallback + الصور).
 - **Lab 11**: ملف `.gitignore` وملف اختبارات `Postman` وملف النشر `FolderProfile.pubxml` جاهزة ومختبرة.
+
+---
+*Verified GitHub Clone, Commit, Push & Pull workflow for Lab 11 Part 1.*
